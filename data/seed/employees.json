@@ -1,0 +1,242 @@
+[
+  {
+    "employee_id": "E001",
+    "name": "Asha Raman",
+    "role": "hr_admin",
+    "manager_id": null,
+    "employment_status": "confirmed",
+    "leave_balance": {
+      "earned": 12,
+      "casual": 6,
+      "sick": 8
+    }
+  },
+  {
+    "employee_id": "E002",
+    "name": "Vikram Nair",
+    "role": "manager",
+    "manager_id": "E001",
+    "employment_status": "confirmed",
+    "leave_balance": {
+      "earned": 11,
+      "casual": 5,
+      "sick": 8
+    }
+  },
+  {
+    "employee_id": "E003",
+    "name": "Meera Iyer",
+    "role": "manager",
+    "manager_id": "E001",
+    "employment_status": "confirmed",
+    "leave_balance": {
+      "earned": 10,
+      "casual": 4,
+      "sick": 8
+    }
+  },
+  {
+    "employee_id": "E004",
+    "name": "Karthik Subramanian",
+    "role": "employee",
+    "manager_id": "E002",
+    "employment_status": "confirmed",
+    "leave_balance": {
+      "earned": 9,
+      "casual": 6,
+      "sick": 8
+    }
+  },
+  {
+    "employee_id": "E005",
+    "name": "Divya Menon",
+    "role": "employee",
+    "manager_id": "E002",
+    "employment_status": "confirmed",
+    "leave_balance": {
+      "earned": 8,
+      "casual": 5,
+      "sick": 8
+    }
+  },
+  {
+    "employee_id": "E006",
+    "name": "Rohit Sharma",
+    "role": "employee",
+    "manager_id": "E002",
+    "employment_status": "confirmed",
+    "leave_balance": {
+      "earned": 12,
+      "casual": 4,
+      "sick": 8
+    }
+  },
+  {
+    "employee_id": "E007",
+    "name": "Priya Krishnan",
+    "role": "employee",
+    "manager_id": "E002",
+    "employment_status": "confirmed",
+    "leave_balance": {
+      "earned": 11,
+      "casual": 6,
+      "sick": 8
+    }
+  },
+  {
+    "employee_id": "E008",
+    "name": "Arjun Das",
+    "role": "employee",
+    "manager_id": "E002",
+    "employment_status": "confirmed",
+    "leave_balance": {
+      "earned": 10,
+      "casual": 5,
+      "sick": 8
+    }
+  },
+  {
+    "employee_id": "E009",
+    "name": "Sneha Pillai",
+    "role": "employee",
+    "manager_id": "E002",
+    "employment_status": "confirmed",
+    "leave_balance": {
+      "earned": 9,
+      "casual": 4,
+      "sick": 8
+    }
+  },
+  {
+    "employee_id": "E010",
+    "name": "Faizal Ahmed",
+    "role": "employee",
+    "manager_id": "E003",
+    "employment_status": "confirmed",
+    "leave_balance": {
+      "earned": 8,
+      "casual": 6,
+      "sick": 8
+    }
+  },
+  {
+    "employee_id": "E011",
+    "name": "Lakshmi Venkat",
+    "role": "employee",
+    "manager_id": "E003",
+    "employment_status": "confirmed",
+    "leave_balance": {
+      "earned": 12,
+      "casual": 5,
+      "sick": 8
+    }
+  },
+  {
+    "employee_id": "E012",
+    "name": "Naveen Reddy",
+    "role": "employee",
+    "manager_id": "E003",
+    "employment_status": "confirmed",
+    "leave_balance": {
+      "earned": 11,
+      "casual": 4,
+      "sick": 8
+    }
+  },
+  {
+    "employee_id": "E013",
+    "name": "Pooja Joshi",
+    "role": "employee",
+    "manager_id": "E003",
+    "employment_status": "confirmed",
+    "leave_balance": {
+      "earned": 10,
+      "casual": 6,
+      "sick": 8
+    }
+  },
+  {
+    "employee_id": "E014",
+    "name": "Suresh Babu",
+    "role": "employee",
+    "manager_id": "E003",
+    "employment_status": "confirmed",
+    "leave_balance": {
+      "earned": 9,
+      "casual": 5,
+      "sick": 8
+    }
+  },
+  {
+    "employee_id": "E015",
+    "name": "Anita George",
+    "role": "employee",
+    "manager_id": "E003",
+    "employment_status": "confirmed",
+    "leave_balance": {
+      "earned": 8,
+      "casual": 4,
+      "sick": 8
+    }
+  },
+  {
+    "employee_id": "E016",
+    "name": "Manoj Kumar",
+    "role": "employee",
+    "manager_id": "E003",
+    "employment_status": "confirmed",
+    "leave_balance": {
+      "earned": 12,
+      "casual": 6,
+      "sick": 8
+    }
+  },
+  {
+    "employee_id": "E017",
+    "name": "Revathi S",
+    "role": "employee",
+    "manager_id": "E002",
+    "employment_status": "confirmed",
+    "leave_balance": {
+      "earned": 11,
+      "casual": 5,
+      "sick": 8
+    }
+  },
+  {
+    "employee_id": "E018",
+    "name": "Dinesh Rao",
+    "role": "employee",
+    "manager_id": "E003",
+    "employment_status": "confirmed",
+    "leave_balance": {
+      "earned": 10,
+      "casual": 4,
+      "sick": 8
+    }
+  },
+  {
+    "employee_id": "E019",
+    "name": "Kavya Nambiar",
+    "role": "employee",
+    "manager_id": "E002",
+    "employment_status": "confirmed",
+    "leave_balance": {
+      "earned": 9,
+      "casual": 6,
+      "sick": 8
+    }
+  },
+  {
+    "employee_id": "E020",
+    "name": "Imran Khan",
+    "role": "employee",
+    "manager_id": "E003",
+    "employment_status": "probation",
+    "leave_balance": {
+      "earned": 8,
+      "casual": 5,
+      "sick": 8
+    }
+  }
+]

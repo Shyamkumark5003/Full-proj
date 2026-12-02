@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HR Policy and Leave Assistant</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header>
+    <h1>HR Policy and Leave Assistant</h1>
+    <div class="who">
+      <label for="user-select">Signed in as</label>
+      <select id="user-select"></select>
+      <span id="role-badge" class="badge"></span>
+    </div>
+  </header>
+
+  <nav id="tabs" aria-label="Sections">
+    <button type="button" class="tab" data-tab="ask">Policy questions</button>
+    <button type="button" class="tab" data-tab="leave">Leave assistant</button>
+    <button type="button" class="tab" data-tab="mine">My requests</button>
+    <button type="button" class="tab" data-tab="approvals" data-roles="manager,hr_admin">Approvals</button>
+    <button type="button" class="tab" data-tab="audit" data-roles="hr_admin">Audit log</button>
+  </nav>
+
+  <main>
+    <section id="tab-ask">
+      <h2>Ask about an HR policy</h2>
+      <form id="ask-form">
+        <label for="ask-input">Your question</label>
+        <textarea id="ask-input" rows="3" maxlength="1000" required></textarea>
+        <button type="submit">Ask</button>
+      </form>
+      <div id="ask-result" aria-live="polite"></div>
+    </section>
+
+    <section id="tab-leave" hidden>
+      <h2>Leave assistant</h2>
+      <p class="muted">Ask for your balance or request leave. Nothing is submitted until your manager approves.</p>
+      <div id="chat-log" aria-live="polite"></div>
+      <form id="chat-form">
+        <label for="chat-input" class="sr-only">Message</label>
+        <input id="chat-input" type="text" maxlength="1000" autocomplete="off" required>
+        <button id="chat-send" type="submit">Send</button>
+        <button id="chat-reset" type="button" class="secondary">New chat</button>
+      </form>
+    </section>
+
+    <section id="tab-mine" hidden>
+      <h2>My leave</h2>
+      <div id="mine-balance"></div>
+      <h3>My requests</h3>
+      <div id="mine-requests"></div>
+    </section>
+
+    <section id="tab-approvals" hidden>
+      <h2>Requests waiting for you</h2>
+      <p id="approvals-message" class="message" role="alert" hidden></p>
+      <div id="approvals-table"></div>
+    </section>
+
+    <section id="tab-audit" hidden>
+      <h2>Decision log</h2>
+      <div id="audit-table"></div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
