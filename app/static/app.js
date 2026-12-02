@@ -66,6 +66,7 @@ function showTab(name) {
   });
   if (name === "mine") loadMine();
   if (name === "approvals") loadApprovals();
+  if (name === "notifications") loadNotifications();
   if (name === "audit") loadAudit();
 }
 
@@ -253,6 +254,40 @@ async function loadAudit() {
   }
 }
 
+/* ---------- notifications (written by the n8n workflow) ---------- */
+
+async function refreshNotificationCount() {
+  const badge = byId("notification-count");
+  try {
+    const items = await api("/api/notifications");
+    const unread = items.filter((item) => !item.is_read).length;
+    badge.textContent = String(unread);
+    badge.hidden = unread === 0;
+  } catch (error) {
+    badge.hidden = true;
+  }
+}
+
+async function loadNotifications() {
+  const box = byId("notifications-table");
+  try {
+    const items = await api("/api/notifications");
+    const rows = items.map((item) => [
+      item.created_at,
+      item.request_id ?? "",
+      item.message,
+      item.is_read ? "read" : "new",
+    ]);
+    box.replaceChildren(table(["When", "Request", "Message", "Status"], rows));
+    if (items.some((item) => !item.is_read)) {
+      await api("/api/notifications/read", { method: "POST" });
+    }
+  } catch (error) {
+    showError(box, error);
+  }
+  refreshNotificationCount();
+}
+
 /* ---------- user switcher ---------- */
 
 async function switchUser(employeeId) {
@@ -262,6 +297,7 @@ async function switchUser(employeeId) {
   byId("ask-result").replaceChildren();
   setApprovalsMessage("", "");
   await resetChat();
+  refreshNotificationCount();
   showTab("ask");
 }
 
@@ -279,6 +315,7 @@ async function init() {
     button.addEventListener("click", () => showTab(button.dataset.tab));
   });
   await switchUser(preferred.employee_id);
+  setInterval(refreshNotificationCount, 10000);
 }
 
 init().catch((error) => {

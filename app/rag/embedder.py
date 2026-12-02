@@ -5,6 +5,8 @@ from functools import lru_cache
 import numpy as np
 from fastembed import TextEmbedding
 
+from app.config import get_query_prefix
+
 MODEL_NAME = "BAAI/bge-small-en-v1.5"
 EMBEDDING_DIM = 384
 CACHE_DIR = os.path.expanduser("~/.cache/fastembed")
@@ -20,4 +22,5 @@ def embed_texts(texts: list[str]) -> list[np.ndarray]:
 
 
 def embed_query(question: str) -> np.ndarray:
-    return embed_texts([question])[0]
+    """Embed a search question. An optional prefix (QUERY_PREFIX) can help short questions."""
+    return embed_texts([get_query_prefix() + question])[0]

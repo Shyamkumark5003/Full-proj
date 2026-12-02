@@ -20,6 +20,7 @@
     <button type="button" class="tab" data-tab="ask">Policy questions</button>
     <button type="button" class="tab" data-tab="leave">Leave assistant</button>
     <button type="button" class="tab" data-tab="mine">My requests</button>
+    <button type="button" class="tab" data-tab="notifications">Notifications <span id="notification-count" class="badge" hidden></span></button>
     <button type="button" class="tab" data-tab="approvals" data-roles="manager,hr_admin">Approvals</button>
     <button type="button" class="tab" data-tab="audit" data-roles="hr_admin">Audit log</button>
   </nav>
@@ -52,6 +53,11 @@
       <div id="mine-balance"></div>
       <h3>My requests</h3>
       <div id="mine-requests"></div>
+    </section>
+
+    <section id="tab-notifications" hidden>
+      <h2>Notifications</h2>
+      <div id="notifications-table"></div>
     </section>
 
     <section id="tab-approvals" hidden>

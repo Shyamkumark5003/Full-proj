@@ -37,3 +37,9 @@ def list_audit_events(target_id=None, limit: int = 50) -> list[dict]:
         rows = [dict(zip(names, row)) for row in cursor.fetchall()]
     rows.reverse()
     return rows
+
+
+def add_event(actor_id: str, action: str, target_type: str, target_id, details: dict | None = None) -> None:
+    """Add one event in its own transaction."""
+    with get_connection() as conn:
+        record_event(conn, actor_id, action, target_type, target_id, details)

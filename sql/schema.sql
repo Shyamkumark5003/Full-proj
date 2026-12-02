@@ -121,3 +121,15 @@ DROP TRIGGER IF EXISTS leave_request_audit ON leave_requests;
 CREATE TRIGGER leave_request_audit
 AFTER INSERT OR UPDATE ON leave_requests
 FOR EACH ROW EXECUTE FUNCTION log_leave_request_change();
+
+-- In-app notifications, written by the n8n workflow and read in the UI.
+CREATE TABLE IF NOT EXISTS notifications (
+    id           BIGSERIAL PRIMARY KEY,
+    recipient_id TEXT NOT NULL,
+    request_id   BIGINT,
+    message      TEXT NOT NULL,
+    is_read      BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at   TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS notifications_recipient_idx ON notifications (recipient_id, is_read);

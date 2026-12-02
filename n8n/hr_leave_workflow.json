@@ -1,0 +1,173 @@
+{
+  "name": "HR leave events",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "hr-leave-pending",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "c9bf79d4-2090-4338-a6f4-2f8c9b938ce4",
+      "name": "Leave request pending",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "e8ce3994-47a5-4577-b53e-d19cb9f34ee0"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8010/internal/notifications",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ recipient_id: $('Leave request pending').item.json.body.manager_id, request_id: $('Leave request pending').item.json.body.request_id, message: $('Leave request pending').item.json.body.employee_name + ' requested ' + $('Leave request pending').item.json.body.working_days + ' working day(s) of ' + $('Leave request pending').item.json.body.leave_type + ' leave (' + $('Leave request pending').item.json.body.start_date + ' to ' + $('Leave request pending').item.json.body.end_date + '). Reason: ' + $('Leave request pending').item.json.body.reason }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "6c8622d7-61c2-4955-9a58-a9016384be58",
+      "name": "Notify manager",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        300,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8010/internal/audit",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ request_id: $('Leave request pending').item.json.body.request_id, actor_id: 'n8n-workflow', action: 'workflow_manager_notified', details: { recipient: $('Leave request pending').item.json.body.manager_id } }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "9a30da7f-202b-4081-aeae-2de6c30666ee",
+      "name": "Log manager notified",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        600,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "hr-leave-decision",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "a070b6c5-3596-4c31-a5f7-43e24ad3072f",
+      "name": "Leave request decided",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "9962e9ef-214b-432f-955d-16217702628d"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8010/internal/audit",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ request_id: $json.body.request_id, actor_id: $json.body.decided_by, action: 'workflow_decision_logged', details: { decision: $json.body.decision, reason: $json.body.reason, employee_id: $json.body.employee_id } }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "3475891d-4775-424b-bd9f-9bce442eaf3d",
+      "name": "Write decision to audit log",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        300,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8010/internal/notifications",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ recipient_id: $json.body.employee_id, request_id: $json.body.request_id, message: 'Your ' + $json.body.leave_type + ' leave request (' + $json.body.start_date + ' to ' + $json.body.end_date + ') was ' + $json.body.decision + ' by ' + $json.body.decided_by + '.' + ($json.body.reason ? ' Reason: ' + $json.body.reason : '') }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "d06e569e-70ec-4297-8baa-dc8608925c87",
+      "name": "Notify employee",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        300,
+        400
+      ]
+    }
+  ],
+  "connections": {
+    "Leave request pending": {
+      "main": [
+        [
+          {
+            "node": "Notify manager",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify manager": {
+      "main": [
+        [
+          {
+            "node": "Log manager notified",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leave request decided": {
+      "main": [
+        [
+          {
+            "node": "Write decision to audit log",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Notify employee",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

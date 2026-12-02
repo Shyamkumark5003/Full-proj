@@ -6,6 +6,7 @@ from datetime import date
 from app.db.connection import get_connection
 from app.hr_api.client import get_employee
 from app.leave.rules import LEAVE_TYPES, check_leave_request, describe_dates
+from app.notify import send_event
 
 USED_SQL = """
 SELECT leave_type, COALESCE(SUM(working_days), 0)
@@ -117,6 +118,21 @@ def create_pending_request(
              check.working_days, reason),
         ).fetchone()[0]
 
+    send_event(
+        "hr-leave-pending",
+        {
+            "event": "leave_request_pending",
+            "request_id": request_id,
+            "employee_id": employee_id,
+            "employee_name": summary["name"],
+            "manager_id": summary["manager_id"],
+            "leave_type": leave_type,
+            "start_date": start.isoformat(),
+            "end_date": end.isoformat(),
+            "working_days": check.working_days,
+            "reason": reason,
+        },
+    )
     return {
         "ok": True,
         "request_id": request_id,

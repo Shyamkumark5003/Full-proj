@@ -9,6 +9,7 @@ from app.leave.decision_rules import (
     authorise_decision,
     check_decision_input,
 )
+from app.notify import send_event
 
 PENDING_SQL = """
 SELECT id, employee_id, leave_type, start_date, end_date, working_days, reason, created_at
@@ -24,7 +25,12 @@ WHERE employee_id = %s
 ORDER BY created_at DESC
 """
 
-LOCK_SQL = "SELECT manager_id, status FROM leave_requests WHERE id = %s FOR UPDATE"
+LOCK_SQL = """
+SELECT manager_id, status, employee_id, leave_type, start_date, end_date
+FROM leave_requests
+WHERE id = %s
+FOR UPDATE
+"""
 
 DECIDE_SQL = """
 UPDATE leave_requests
@@ -66,7 +72,7 @@ def decide_request(
         if row is None:
             return DecisionError("not_found", "Leave request not found.").as_dict()
 
-        manager_id, current_status = row
+        manager_id, current_status, employee_id, leave_type, start_date, end_date = row
         try:
             authorise_decision(actor_id, manager_id, current_status)
         except DecisionError as exc:
@@ -79,6 +85,20 @@ def decide_request(
 
         conn.execute(DECIDE_SQL, (status, cleaned_reason, actor_id, request_id))
 
+    send_event(
+        "hr-leave-decision",
+        {
+            "event": "leave_request_decided",
+            "request_id": request_id,
+            "employee_id": employee_id,
+            "decided_by": actor_id,
+            "decision": status,
+            "reason": cleaned_reason or "",
+            "leave_type": leave_type,
+            "start_date": start_date.isoformat(),
+            "end_date": end_date.isoformat(),
+        },
+    )
     return {
         "ok": True,
         "request_id": request_id,
