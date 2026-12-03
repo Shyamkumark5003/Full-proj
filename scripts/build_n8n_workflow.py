@@ -1,14 +1,20 @@
 """Write n8n/hr_leave_workflow.json (the workflow you import into n8n).
 
-Run from the project root: python scripts/build_n8n_workflow.py
-Set API_BASE below if n8n reaches this service under a different address.
+Run from the project root:
+  python scripts/build_n8n_workflow.py <api-address> <output-file>
+Examples:
+  python scripts/build_n8n_workflow.py http://app:8010 n8n/hr_leave_workflow.json
+  python scripts/build_n8n_workflow.py http://host.docker.internal:8010 n8n/hr_leave_workflow.local-dev.json
+The address is how n8n reaches this service (app:8010 inside Docker Compose).
 """
 import json
+import sys
 import uuid
 from pathlib import Path
 
-API_BASE = "http://host.docker.internal:8010"
-OUT = Path(__file__).resolve().parent.parent / "n8n" / "hr_leave_workflow.json"
+DEFAULT_OUT = Path(__file__).resolve().parent.parent / "n8n" / "hr_leave_workflow.json"
+API_BASE = sys.argv[1] if len(sys.argv) > 1 else "http://app:8010"
+OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else DEFAULT_OUT
 
 
 def webhook(name: str, path: str, position: list[int]) -> dict:

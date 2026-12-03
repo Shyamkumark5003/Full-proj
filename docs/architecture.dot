@@ -1,0 +1,69 @@
+digraph architecture {
+  rankdir=LR;
+  bgcolor="white";
+  pad=0.3;
+  nodesep=0.3;
+  ranksep=0.65;
+  splines=true;
+  fontname="Inter";
+  node [shape=box, style="rounded,filled", fontname="Inter", fontsize=11, margin="0.16,0.09", color="#4a5568", penwidth=1.2];
+  edge [fontname="Inter", fontsize=9, color="#4a5568", arrowsize=0.8];
+
+  people [label="Employee\nManager\nHR admin\n(demo: user switcher)", fillcolor="#c6f6d5"];
+  ui [label="Web UI\nstatic HTML + JS\n(text only, no innerHTML)", fillcolor="#e2e8f0"];
+
+  subgraph cluster_api {
+    label="FastAPI service"; fontsize=12; style="rounded"; color="#2b6cb0";
+
+    identity [label="Identity\nrole is read from the HR record,\nnever from the request", fillcolor="#bee3f8", color="#c53030", penwidth=2.4];
+
+    search [label="1. Policy search\nSQL filter: access_level = ANY(role levels)\nPERMISSION ENFORCED HERE", fillcolor="#bee3f8", color="#c53030", penwidth=2.4];
+    llm1 [label="LLM call 1\nanswers only from the retrieved chunks\nJSON: found, answer, citations", fillcolor="#fbd38d", color="#c05621"];
+    validate [label="Validate\nschema, one repair retry,\ncitations must match the chunks", fillcolor="#bee3f8"];
+
+    agent [label="2. LLM call 2: leave agent\ntool calling, no employee id\nparameter", fillcolor="#fbd38d", color="#c05621"];
+    rules [label="Leave rules\ncheck first, confirm in a later message,\none request per message", fillcolor="#bee3f8"];
+
+    approve [label="3. Approvals\nonly the assigned manager decides\nreject needs a written reason\nHUMAN APPROVES HERE", fillcolor="#9ae6b4", color="#276749", penwidth=2.4];
+    internal [label="Internal endpoints\nneed the internal key", fillcolor="#bee3f8"];
+  }
+
+  db [shape=record, style="rounded,filled", fillcolor="#edf2f7",
+      label="PostgreSQL + pgvector|policy_chunks (embeddings + access_level)|leave_requests (pending / approved / rejected)|audit_events (database trigger)|notifications"];
+  hr [label="Mock HR API\n20 employees, managers,\nleave balances", fillcolor="#edf2f7"];
+  llm [label="LLM provider\n(OpenAI-compatible API)", fillcolor="#fbd38d", color="#c05621"];
+  n8n [label="n8n workflow\nnotify the manager,\nwrite the decision to the audit log", fillcolor="#d6bcfa", color="#553c9a"];
+
+  people -> ui;
+  ui -> identity [label="X-User-Id"];
+  identity -> hr [style=dashed, label="role"];
+
+  identity -> search [label="question"];
+  search -> llm1 [label="allowed chunks only"];
+  llm1 -> validate;
+  search -> db [label="role-filtered query", style=bold];
+  llm1 -> llm [dir=both, style=dashed];
+
+  identity -> agent [label="leave chat"];
+  agent -> llm [dir=both, style=dashed];
+  agent -> rules [label="tool calls"];
+  rules -> hr [style=dashed, label="balance"];
+  rules -> db [label="pending request"];
+
+  people -> approve [label="approve / reject", constraint=false, color="#276749", fontcolor="#276749"];
+  approve -> db [label="status + reason"];
+
+  rules -> n8n [label="event: pending", style=dashed, color="#553c9a", fontcolor="#553c9a"];
+  approve -> n8n [label="event: decided", style=dashed, color="#553c9a", fontcolor="#553c9a"];
+  n8n -> internal [label="HTTP + internal key", color="#553c9a", fontcolor="#553c9a"];
+  internal -> db [label="notifications,\naudit log"];
+
+  legend [shape=plaintext, style="", label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="4" CELLPADDING="5">
+      <TR><TD BGCOLOR="#bee3f8">Deterministic code</TD></TR>
+      <TR><TD BGCOLOR="#fbd38d">LLM call</TD></TR>
+      <TR><TD BGCOLOR="#9ae6b4">Human decision</TD></TR>
+      <TR><TD BGCOLOR="#d6bcfa">Workflow (n8n)</TD></TR>
+      <TR><TD BGCOLOR="#bee3f8" COLOR="#c53030">Permission enforced (red border)</TD></TR>
+    </TABLE>>];
+}

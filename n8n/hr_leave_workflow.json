@@ -9,7 +9,7 @@
         "responseMode": "onReceived",
         "options": {}
       },
-      "id": "c9bf79d4-2090-4338-a6f4-2f8c9b938ce4",
+      "id": "d4bfaf2b-5826-4f21-b8ac-8215a72bd844",
       "name": "Leave request pending",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
@@ -17,12 +17,12 @@
         0,
         0
       ],
-      "webhookId": "e8ce3994-47a5-4577-b53e-d19cb9f34ee0"
+      "webhookId": "0267e8b3-df60-412f-96d2-bf2cd0b4a5ac"
     },
     {
       "parameters": {
         "method": "POST",
-        "url": "http://host.docker.internal:8010/internal/notifications",
+        "url": "http://app:8010/internal/notifications",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
@@ -32,7 +32,7 @@
           "timeout": 10000
         }
       },
-      "id": "6c8622d7-61c2-4955-9a58-a9016384be58",
+      "id": "df61a351-b63d-4dc4-b102-696f7fb63290",
       "name": "Notify manager",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -44,7 +44,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "http://host.docker.internal:8010/internal/audit",
+        "url": "http://app:8010/internal/audit",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
@@ -54,7 +54,7 @@
           "timeout": 10000
         }
       },
-      "id": "9a30da7f-202b-4081-aeae-2de6c30666ee",
+      "id": "6fcd2995-276b-4e3e-8512-d2ca9b09bc48",
       "name": "Log manager notified",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -71,7 +71,7 @@
         "responseMode": "onReceived",
         "options": {}
       },
-      "id": "a070b6c5-3596-4c31-a5f7-43e24ad3072f",
+      "id": "41bd5625-6264-4fde-97e3-72e60c192de2",
       "name": "Leave request decided",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
@@ -79,12 +79,12 @@
         0,
         300
       ],
-      "webhookId": "9962e9ef-214b-432f-955d-16217702628d"
+      "webhookId": "5d0d37fe-f040-49ce-ad7c-6c2e74c18525"
     },
     {
       "parameters": {
         "method": "POST",
-        "url": "http://host.docker.internal:8010/internal/audit",
+        "url": "http://app:8010/internal/audit",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
@@ -94,7 +94,7 @@
           "timeout": 10000
         }
       },
-      "id": "3475891d-4775-424b-bd9f-9bce442eaf3d",
+      "id": "d75bf769-4526-4d0f-912b-a698902faa8d",
       "name": "Write decision to audit log",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -106,7 +106,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "http://host.docker.internal:8010/internal/notifications",
+        "url": "http://app:8010/internal/notifications",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
@@ -116,7 +116,7 @@
           "timeout": 10000
         }
       },
-      "id": "d06e569e-70ec-4297-8baa-dc8608925c87",
+      "id": "152ca2c0-54f8-47c4-a689-93f778748f63",
       "name": "Notify employee",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
